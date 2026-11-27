@@ -3,7 +3,7 @@
 给 Hermes 补一只时钟：**每次模型请求都带上当前时间与“距上次对话多久”**，不再依赖系统提示里那行会过期的日期。
 
 > 背景：Hermes 会在系统提示里写 `Today's date (as of the last context rebuild)`，但这行**只在上下文重建（压缩 / 换模型）时刷新**。长会话可以跨好几天，模型却以为还在重建那天。
-> 本插件参考 DeepSeek Harness 的 [`@deepseek-ai/dsh-time-context`](https://www.npmjs.com/package/@deepseek-ai/dsh-time-context) 的思路，用 Hermes 的 `llm_request` middleware 实现。
+> 本插件参考 **dsh**（DeepSeekRuntime，仓库 `deepseek-ai/deepseek-harness`）的 [`@deepseek-ai/dsh-time-context`](https://www.npmjs.com/package/@deepseek-ai/dsh-time-context) 的思路，用 Hermes 的 `llm_request` middleware 实现。
 
 ## 注入的样子
 
