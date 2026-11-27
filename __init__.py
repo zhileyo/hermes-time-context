@@ -17,7 +17,7 @@ line to the request messages:
 The line goes at the END of the message list, so the reusable prefix (and its
 KV cache) is untouched. Elapsed time is measured against the newest
 model-visible message of the session, read from ``state.db`` — the same idea as
-DeepSeekRuntime's time-context reading its durable session event log.
+DeepSeekHarness's time-context reading its durable session event log.
 
 Config (``plugins.entries.hermes-time-context.settings``)
 --------------------------------------------------------
