@@ -1,0 +1,31 @@
+name: hermes-time-context
+version: 0.1.0
+description: "Injects the current time (and elapsed time since the last model-visible message) into every LLM request as a trailing context message, so the model never has to guess what day it is. Hermes port of the dsh-time-context idea."
+author: "Tuanzi + Hermes Agent"
+license: MIT
+kind: standalone
+config_schema:
+  timezone:
+    type: str
+    default: ""
+    description: "IANA timezone, e.g. Asia/Shanghai. Empty = host timezone."
+  refresh_interval_seconds:
+    type: int
+    default: 60
+    description: "Minimum seconds between injections inside one turn. 0 = inject on every request. The first request of every turn is always injected."
+  position:
+    type: str
+    default: "prefix"
+    description: "'prefix' prepends the line to a copy of the last user message (invisible in history); 'message' appends a separate user-role context message."
+  max_chars:
+    type: int
+    default: 160
+    description: "Hard cap for the injected line."
+  enabled_platforms:
+    type: list
+    default: []
+    description: "Platform allow-list, e.g. [feishu, cli]. Empty = every platform."
+  debug:
+    type: bool
+    default: false
+    description: "Log every injection decision to the plugin logger."
