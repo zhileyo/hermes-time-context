@@ -3,7 +3,7 @@
 给 Hermes 补一只时钟：**每次模型请求都带上当前时间与“距上次对话多久”**，不再依赖系统提示里那行会过期的日期。
 
 > 背景：Hermes 会在系统提示里写 `Today's date (as of the last context rebuild)`，但这行**只在上下文重建（压缩 / 换模型）时刷新**。长会话可以跨好几天，模型却以为还在重建那天。
-> 本插件参考 **dsh**（DeepSeekRuntime，仓库 `deepseek-ai/deepseek-harness`）的 [`@deepseek-ai/dsh-time-context`](https://www.npmjs.com/package/@deepseek-ai/dsh-time-context) 的思路，用 Hermes 的 `llm_request` middleware 实现。
+> 本插件参考 DeepSeekRuntime 的 [`@deepseek-ai/dsh-time-context`](https://www.npmjs.com/package/@deepseek-ai/dsh-time-context) 的思路，用 Hermes 的 `llm_request` middleware 实现。
 
 ## 注入的样子
 
@@ -66,7 +66,7 @@ hermes config set plugins.entries.hermes-time-context.settings.refresh_interval_
 
 ## 为什么用 prefix 而不是新增消息
 
-Hermes 的消息没有来源标记（dsh 有 `source: {kind: plugin}`）。如果直接追加一条 user 消息，它会和真实用户消息长得一样，可能出现在会话历史/界面里。
+Hermes 的消息没有来源标记（DeepSeekRuntime 有 `source: {kind: plugin}`）。如果直接追加一条 user 消息，它会和真实用户消息长得一样，可能出现在会话历史/界面里。
 
 prefix 模式的做法：
 

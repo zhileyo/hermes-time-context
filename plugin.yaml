@@ -1,6 +1,6 @@
 name: hermes-time-context
 version: 0.1.0
-description: "Injects the current time (and elapsed time since the last model-visible message) into every LLM request as a trailing context message, so the model never has to guess what day it is. Hermes port of the dsh-time-context idea."
+description: "Injects the current time (and elapsed time since the last model-visible message) into every LLM request as a trailing context message, so the model never has to guess what day it is. Hermes port of the DeepSeekRuntime time-context idea."
 author: "Tuanzi + Hermes Agent"
 license: MIT
 kind: standalone
