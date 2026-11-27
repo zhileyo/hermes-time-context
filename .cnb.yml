@@ -25,7 +25,10 @@
           rm -rf /tmp/src.git
           git clone --bare --quiet "$SRC" /tmp/src.git
           cd /tmp/src.git
-          git push --mirror --quiet "$DST"
+          # 只同步分支与标签：GitHub 侧存在 refs/notes/push-context 等
+          # 非标准引用，--mirror 会尝试删除/覆盖它们，被 CNB 服务端 hook 拒绝
+          git push --quiet --prune "$DST" '+refs/heads/*:refs/heads/*'
+          git push --quiet "$DST" '+refs/tags/*:refs/tags/*' 2>/dev/null || true
           echo "已从 GitHub 同步: $(git rev-parse --short HEAD)"
 
 main:
