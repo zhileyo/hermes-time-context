@@ -30,5 +30,7 @@
 
 main:
   "crontab: 0 4 * * *": *sync-job
-  # 手动/API 触发：立即同步一次（用于验证或临时补同步）
+
+# 手动/API 触发：立即同步一次（用于验证或临时补同步）
+$:
   api_trigger_sync: *sync-job
