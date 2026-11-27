@@ -1,0 +1,30 @@
+# 主源：GitHub（zhileyo/hermes-time-context）
+# 本仓库（CNB）是镜像：每天 04:00 从 GitHub 拉取并强制同步
+# 首次内容由 NAS 直接推送到 GitHub，此后只从 GitHub 单向同步到 CNB
+main:
+  "crontab: 0 4 * * *":
+    - name: sync-from-github
+      runner:
+        cpus: 1
+      docker:
+        image: alpine/git:latest
+      stages:
+        - name: mirror
+          timeout: 10m
+          script: |
+            set -eu
+            SRC="https://github.com/zhileyo/hermes-time-context.git"
+            DST="https://${CNB_WEB_HOST}/${CNB_REPO_SLUG}.git"
+            CRED=/tmp/.git-cred
+            trap 'rm -f "$CRED"' EXIT
+
+            # 凭据写文件，避免 token 出现在命令行与日志里
+            printf 'https://%s:%s@%s\n' "$CNB_TOKEN_USER_NAME" "$CNB_TOKEN" "$CNB_WEB_HOST" > "$CRED"
+            chmod 600 "$CRED"
+            git config --global credential.helper "store --file=$CRED"
+
+            rm -rf /tmp/src.git
+            git clone --bare --quiet "$SRC" /tmp/src.git
+            cd /tmp/src.git
+            git push --mirror --quiet "$DST"
+            echo "已从 GitHub 同步: $(git rev-parse --short HEAD)"
