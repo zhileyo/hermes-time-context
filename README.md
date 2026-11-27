@@ -19,7 +19,7 @@
 
 ```bash
 # 方式一：直接放到 Hermes 插件目录
-git clone <this-repo> ~/.hermes/plugins/hermes-time-context
+git clone https://github.com/zhileyo/hermes-time-context ~/.hermes/plugins/hermes-time-context
 
 # 方式二：已有目录（离线拷贝）
 cp -r hermes-time-context ~/.hermes/plugins/
