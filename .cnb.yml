@@ -1,5 +1,5 @@
 # CNB 是真源：推送到 main 时自动同步到 GitHub 镜像仓库（zhileyo/hermes-time-context）。
-# 前置：CNB 仓库设置 → CI/CD → 变量管理 配置 GIT_USERNAME / GIT_ACCESS_TOKEN
+# 前置：CNB 仓库设置 → CI/CD → 变量管理 配置 GITHUB_USERNAME / GITHUB_TOKEN
 #       （GitHub PAT，classic repo 权限；不要把 token 写进本文件）
 main:
   push:
@@ -12,5 +12,5 @@ main:
           settings:
             target_url: github.com/zhileyo/hermes-time-context.git
             auth_type: https
-            username: ${GIT_USERNAME}
-            password: ${GIT_ACCESS_TOKEN}
+            username: ${GITHUB_USERNAME}
+            password: ${GITHUB_TOKEN}
