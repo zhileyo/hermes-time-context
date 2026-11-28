@@ -1,39 +1,16 @@
-# 主源：GitHub（zhileyo/hermes-time-context）
-# 本仓库（CNB）是镜像：每天 04:00 从 GitHub 拉取并强制同步
-# 首次内容由 NAS 直接推送到 GitHub，此后只从 GitHub 单向同步到 CNB
-.sync-job: &sync-job
-  - name: sync-from-github
-    runner:
-      cpus: 1
-    docker:
-      image: alpine/git:latest
-    stages:
-      - name: mirror
-        timeout: 10m
-        script: |
-          set -eu
-          SRC="https://github.com/zhileyo/hermes-time-context.git"
-          DST="https://${CNB_WEB_HOST}/${CNB_REPO_SLUG}.git"
-          CRED=/tmp/.git-cred
-          trap 'rm -f "$CRED"' EXIT
-
-          # 凭据写文件，避免 token 出现在命令行与日志里
-          printf 'https://%s:%s@%s\n' "$CNB_TOKEN_USER_NAME" "$CNB_TOKEN" "$CNB_WEB_HOST" > "$CRED"
-          chmod 600 "$CRED"
-          git config --global credential.helper "store --file=$CRED"
-
-          rm -rf /tmp/src.git
-          git clone --bare --quiet "$SRC" /tmp/src.git
-          cd /tmp/src.git
-          # 只同步分支与标签：GitHub 侧存在 refs/notes/push-context 等
-          # 非标准引用，--mirror 会尝试删除/覆盖它们，被 CNB 服务端 hook 拒绝
-          git push --quiet --prune "$DST" '+refs/heads/*:refs/heads/*'
-          git push --quiet "$DST" '+refs/tags/*:refs/tags/*' 2>/dev/null || true
-          echo "已从 GitHub 同步: $(git rev-parse --short HEAD)"
-
+# CNB 是真源：推送到 main 时自动同步到 GitHub 镜像仓库（zhileyo/hermes-time-context）。
+# 前置：CNB 仓库设置 → CI/CD → 变量管理 配置 GIT_USERNAME / GIT_ACCESS_TOKEN
+#       （GitHub PAT，classic repo 权限；不要把 token 写进本文件）
 main:
-  "crontab: 0 4 * * *": *sync-job
-
-# 手动/API 触发：立即同步一次（用于验证或临时补同步）
-$:
-  api_trigger_sync: *sync-job
+  push:
+    - name: sync-to-github
+      stages:
+        - name: sync
+          allowFailure: true   # 云原生构建配额不足时（Prepare 报 insufficient core-hours）不阻塞推送；
+                               # 本机可配双 remote push，流水线只在其他机器推送时兜底
+          image: tencentcom/git-sync
+          settings:
+            target_url: github.com/zhileyo/hermes-time-context.git
+            auth_type: https
+            username: ${GIT_USERNAME}
+            password: ${GIT_ACCESS_TOKEN}
